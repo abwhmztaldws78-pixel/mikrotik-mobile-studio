@@ -1,0 +1,6 @@
+{
+  "name": "MikroTik Studio",
+  "description": "Independent mobile RouterOS simulator, WinBox-style network manager, Hotspot voucher generator, and real router API/REST client.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
