@@ -33,22 +33,23 @@ jobs:
           if [ ! -f source/debug.keystore ]; then
             keytool -genkeypair -v -keystore source/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
-          chmod +x source/gradlew || true
-      - name: Build debug APK
+          cp mikrotikpro-release.p12 source/my-upload-key.jks
+              chmod +x source/gradlew || true
+      - name: Build release APK
         working-directory: source
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleRelease --stacktrace
       - name: Collect APK
         run: |
           mkdir -p out
-          cp source/app/build/outputs/apk/debug/app-debug.apk out/MikroTikPro-debug.apk
-          cd out && sha256sum MikroTikPro-debug.apk > MikroTikPro-debug.apk.sha256
+          cp source/app/build/outputs/apk/release/app-release.apk out/MikroTikPro-release.apk
+          cd out && sha256sum MikroTikPro-release.apk > MikroTikPro-release.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: MikroTikPro-debug-apk
+          name: MikroTikPro-release-apk
           path: out/*
       - name: Publish to Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "MikroTikPro APK" --notes "Latest MikroTikPro debug APK"
-          gh release upload apk-latest out/MikroTikPro-debug.apk out/MikroTikPro-debug.apk.sha256 --clobber
+          gh release upload apk-latest out/MikroTikPro-release.apk out/MikroTikPro-release.apk.sha256 --clobber
